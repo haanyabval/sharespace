@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 64" width="180" height="64" role="img" aria-label="SHH Share Space Logo">
+  <defs>
+    <!-- Soft warm parchment-white fill for the SHH letterforms -->
+    <linearGradient id="letterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1E8DC"/>
+    </linearGradient>
+
+    <!-- Warm champagne-bronze gradient for the signature curved share arrow -->
+    <linearGradient id="arrowGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C4966A"/>
+      <stop offset="52%" stop-color="#E7C8A4"/>
+      <stop offset="100%" stop-color="#FFF2DF"/>
+    </linearGradient>
+
+    <!-- Subtle warm depth shadow -->
+    <filter id="softGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#1A100B" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#softGlow)">
+    <!-- S -->
+    <path
+      d="M 36 19 C 33 13.5, 14.5 13.5, 14.5 22.5 C 14.5 29.5, 22 30.5, 26 31.8 C 33.5 34, 37 36.5, 37 42.5 C 37 50.5, 18 51, 13.5 44.5"
+      fill="none"
+      stroke="url(#letterGrad)"
+      stroke-width="9"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <!-- First H -->
+    <g fill="url(#letterGrad)">
+      <rect x="50" y="12" width="9.5" height="40" rx="3.5"/>
+      <rect x="74.5" y="12" width="9.5" height="40" rx="3.5"/>
+      <rect x="55" y="27.5" width="24" height="8.5" rx="2"/>
+    </g>
+
+    <!-- Second H -->
+    <g fill="url(#letterGrad)">
+      <rect x="94" y="12" width="9.5" height="40" rx="3.5"/>
+      <rect x="118.5" y="12" width="9.5" height="40" rx="3.5"/>
+      <rect x="99" y="27.5" width="24" height="8.5" rx="2"/>
+    </g>
+
+    <!-- Quiet whisper ellipsis dots (..) -->
+    <circle cx="143" cy="46.5" r="5.3" fill="#F5E5CC" opacity="0.95"/>
+    <circle cx="159" cy="46.5" r="5.3" fill="#F5E5CC" opacity="0.65"/>
+
+    <!-- Subtle starlight accent echoing the starry hero -->
+    <path
+      d="M 164 12 L 165.4 15.6 L 169 17 L 165.4 18.4 L 164 22 L 162.6 18.4 L 159 17 L 162.6 15.6 Z"
+      fill="#F5E5CC"
+      opacity="0.85"
+    />
+
+    <!-- Espresso halo cutout behind arrow for crisp contrast over S & H -->
+    <path
+      d="M 33 48 C 35 28, 44 21, 56 21 L 56 12.5 C 56 11.2, 57.5 10.5, 58.6 11.3 L 75.5 24.8 C 76.4 25.5, 76.4 26.8, 75.5 27.5 L 58.6 41 C 57.5 41.8, 56 41.1, 56 39.8 L 56 31.5 C 45.5 31.5, 39 36.5, 33 48 Z"
+      fill="#34231B"
+      stroke="#34231B"
+      stroke-width="6"
+      stroke-linejoin="round"
+    />
+
+    <!-- Signature curved Share Arrow -->
+    <path
+      d="M 33 48 C 35 28, 44 21, 56 21 L 56 12.5 C 56 11.2, 57.5 10.5, 58.6 11.3 L 75.5 24.8 C 76.4 25.5, 76.4 26.8, 75.5 27.5 L 58.6 41 C 57.5 41.8, 56 41.1, 56 39.8 L 56 31.5 C 45.5 31.5, 39 36.5, 33 48 Z"
+      fill="url(#arrowGrad)"
+    />
+  </g>
+</svg>

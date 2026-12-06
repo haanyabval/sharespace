@@ -3,124 +3,189 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Express | Share Space</title>
+    <meta name="description" content="Let your thoughts out privately on Share Space — send a message or release heavy feelings into starlight without saving.">
+    <meta name="theme-color" content="#3b2920">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Express Yourself | Share Space">
+    <meta property="og:description" content="Put your feelings into words in a calm, judgment-free corner of the web.">
+    <meta property="og:image" content="assets/background.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="assets/sharespace-logo.svg">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <script>(function(){try{var t=localStorage.getItem("sharespace_theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 </head>
 
 <body>
+    <a class="skip-link" href="#mainContent">Skip to content</a>
 
     <header class="site-header">
-        <nav class="navbar">
-
+        <nav class="navbar" aria-label="Main navigation">
             <a href="index.html" class="logo">
-                SHH.. / SHARE SPACE
+                <img src="assets/sharespace-logo.svg" alt="Share Space logo">
+                <span class="logo-text">SHARE SPACE</span>
             </a>
 
-            <div class="nav-links">
+            <div class="nav-links" id="primaryNav">
                 <a href="index.html">Home</a>
-                <a href="express.html">Express</a>
+                <a href="express.html" aria-current="page">Express</a>
                 <a href="read.html">Read</a>
                 <a href="about.html">About</a>
             </div>
 
+            <div class="nav-controls">
+                <button class="icon-control-btn" id="audioToggle" type="button" aria-label="Ambient soundscape controls" aria-pressed="false" title="Ambient Sound">
+                    <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                </button>
+                <button class="icon-control-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle Dark / Light Mode">
+                    <svg class="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </nav>
     </header>
 
-
-    <main>
-
-        <section class="page-section">
-
-            <p class="eyebrow">EXPRESS YOURSELF</p>
-
-            <h1>Share Your Feelings</h1>
-
-            <p>
-                Sometimes you just need a place to let your thoughts out.
-            </p>
-
-            <form id="expressForm" class="express-form">
-
-                <label for="email">
-                    Email
-                    <span>(Optional-If you want a response.)</span>
-                </label>
-
-                <input type="email"
-                       id="email"
-                       name="email">
-
-
-                <label for="name">
-                    Name/Alias *
-                </label>
-
-                <input type="text"
-                       id="name"
-                       name="name"
-                       required>
-
-
-                <label for="feeling">
-                    How are you feeling today? *
-                </label>
-
-                <input type="text"
-                       id="feeling"
-                       name="feeling"
-                       required>
-
-
-                <label for="story">
-                    Rant/Story *
-                </label>
-
-                <textarea id="story"
-                          name="story"
-                          rows="8"
-                          required></textarea>
-
-
-                <button type="submit" class="btn">
-                    Submit
-                </button>
-
-            </form>
-
-
-            <div class="privacy-note">
-
-                <p>
-                    Your Canva profile name won’t be shared.
-                    Never submit passwords.
-                </p>
-
-                <p>
-                    <strong>Privacy Note:</strong>
-                    Your message is private and will never be shared.
-                </p>
-
+    <main id="mainContent" tabindex="-1">
+        <section class="page-banner">
+            <div class="page-banner-inner">
+                <p class="eyebrow">Express Yourself</p>
+                <h1>Share Your Feelings</h1>
+                <p>Sometimes you just need a quiet place to let your thoughts out without judgment.</p>
             </div>
-
         </section>
 
+        <section class="page-section">
+            <div class="express-card reveal">
+                <div class="draft-bar" id="draftBar" role="status" aria-live="polite">
+                    <span id="draftStatus">Draft auto-saved locally on this device.</span>
+                    <button type="button" class="draft-clear-btn" id="clearDraftBtn">Clear draft</button>
+                </div>
+
+                <form id="expressForm" class="express-form" novalidate>
+                    <div class="form-alert" id="formAlert" role="alert" aria-live="polite"></div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <div class="label-row">
+                                <label for="name">Name / Alias *</label>
+                                <span class="char-count" data-count-for="name">0 / 50</span>
+                            </div>
+                            <input type="text" id="name" name="name" maxlength="50" placeholder="e.g. MidnightReader" required>
+                            <span class="field-error" id="error-name"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="label-row">
+                                <label for="email">Email <span>(Optional)</span></label>
+                                <span class="char-count" data-count-for="email">0 / 100</span>
+                            </div>
+                            <input type="email" id="email" name="email" maxlength="100" placeholder="Only if you want a reply">
+                            <span class="field-error" id="error-email"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="feeling">How are you feeling today? *</label>
+                            <span class="char-count" data-count-for="feeling">0 / 100</span>
+                        </div>
+                        <input type="text" id="feeling" name="feeling" maxlength="100" placeholder="Pick a mood below or write your own" required>
+                        <div class="mood-chips" id="moodChips" aria-label="Quick mood suggestions">
+                            <button type="button" class="mood-chip" data-mood="Overwhelmed">Overwhelmed</button>
+                            <button type="button" class="mood-chip" data-mood="Grateful">Grateful</button>
+                            <button type="button" class="mood-chip" data-mood="Anxious">Anxious</button>
+                            <button type="button" class="mood-chip" data-mood="Lonely">Lonely</button>
+                            <button type="button" class="mood-chip" data-mood="Hopeful">Hopeful</button>
+                            <button type="button" class="mood-chip" data-mood="Tired">Tired</button>
+                            <button type="button" class="mood-chip" data-mood="Just need to vent">Just need to vent</button>
+                        </div>
+                        <span class="field-error" id="error-feeling"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="story">Rant / Story *</label>
+                            <span class="char-count" data-count-for="story">0 / 2000</span>
+                        </div>
+                        <textarea id="story" name="story" rows="8" maxlength="2000" placeholder="Write freely. Take all the space you need..." required></textarea>
+                        <span class="field-error" id="error-story"></span>
+                    </div>
+
+                    <div class="sr-only" aria-hidden="true">
+                        <label for="website">Leave this empty</label>
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div class="form-footer">
+                        <span class="form-note-inline">Fields marked with * are required to send.</span>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" id="releaseBtn" title="Dissolve your text locally without sending anything">
+                                Release Without Saving
+                            </button>
+                            <button type="submit" class="btn" id="submitBtn">
+                                <span class="btn-spinner" aria-hidden="true"></span>
+                                <span class="btn-label">Send Message</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="release-overlay" id="releaseOverlay" role="status" aria-live="polite" aria-hidden="true">
+                    <div class="release-particles" id="releaseParticles" aria-hidden="true"></div>
+                    <div class="release-content">
+                        <h2>Released Into the Quiet</h2>
+                        <p>
+                            Your words have dissolved safely on this device — nothing was sent or stored anywhere.
+                            Take a slow breath whenever you are ready.
+                        </p>
+                        <button type="button" class="btn btn-cream" id="releaseResetBtn">Write Again</button>
+                    </div>
+                </div>
+
+                <div class="privacy-note">
+                    <p>
+                        <strong>Privacy Note:</strong> Your entry is not posted publicly on this website.
+                        It is recorded privately through our Google Forms submission channel for review by the site creator.
+                    </p>
+                    <p>
+                        Please avoid sharing passwords, sensitive IDs, or private details of other people.
+                    </p>
+                </div>
+            </div>
+        </section>
     </main>
 
-
     <footer class="site-footer">
-        <p>BUE, HENRY J</p>
-        <p>BSIT</p>
-        <p>Website Design Development</p>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="footer-brand-name">SHARE SPACE</div>
+                <p>A quiet corner on the web to write, reflect, and breathe.</p>
+            </div>
+
+            <div class="footer-credit">
+                <span>Designed &amp; Developed by</span>
+                <strong>Henry Jr. Bue</strong>
+                <span>2nd Year BSIT Student</span>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 Share Space. All rights reserved.</span>
+            <span>Not a replacement for professional care or emergency help.</span>
+        </div>
     </footer>
 
-
-    <div style="position:absolute; left:-9999px;" aria-hidden="true">
-        <label for="website">Leave this empty</label>
-        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="js/main.js"></script>
-
 </body>
 </html>

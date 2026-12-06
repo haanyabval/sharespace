@@ -1,0 +1,24 @@
+{
+  "name": "Share Space — A Safe Place for Your Thoughts",
+  "short_name": "Share Space",
+  "description": "A quiet, warm space to express your feelings, read reflections, breathe, and reset.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ef",
+  "theme_color": "#3b2920",
+  "icons": [
+    {
+      "src": "assets/sharespace-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/sharespace-logo.png",
+      "sizes": "500x500",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
