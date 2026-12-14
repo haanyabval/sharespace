@@ -10,11 +10,10 @@
     const FORM_URL = `https://docs.google.com/forms/d/e/${FORM_ID}/formResponse`;
     const ENTRY = {
         name: "entry.1447296113",
-        email: "entry.2606285",
         feeling: "entry.1169652296",
         story: "entry.751107227"
     };
-    const LIMITS = { name: 50, email: 100, feeling: 100, story: 2000 };
+    const LIMITS = { name: 50, feeling: 100, story: 2000 };
 
     // Optional: deploy workers/express-proxy.js to Cloudflare Workers and paste
     // its URL here to hide Google Forms IDs off the client with real JSON responses.
@@ -448,14 +447,16 @@
     }
 
     let activeNavController = null;
+    // During popstate, location already describes the destination.
+    let renderedUrl = new URL(location.href);
 
-    async function navigateTo(targetUrl, { pushHistory = true } = {}) {
+    async function navigateTo(targetUrl, { pushHistory = true, articleId } = {}) {
         const resolved = new URL(targetUrl, window.location.href);
 
         // If same page and only a hash anchor, scroll directly
-        if (resolved.pathname === window.location.pathname && resolved.search === window.location.search) {
+        if (resolved.pathname === renderedUrl.pathname && resolved.search === renderedUrl.search) {
             if (resolved.hash) {
-                const targetEl = document.querySelector(resolved.hash);
+                const targetEl = document.getElementById(resolved.hash.slice(1));
                 if (targetEl) targetEl.scrollIntoView({ behavior: "smooth" });
             } else {
                 window.scrollTo({ top: 0, behavior: "smooth" });
@@ -499,14 +500,15 @@
 
             syncActiveNav(resolved.href);
             syncHeaderScroll();
-            initPage();
+            renderedUrl = resolved;
+            initPage(articleId);
 
             if (routeAnnouncer) {
                 routeAnnouncer.textContent = `Navigated to ${document.title}`;
             }
 
             if (resolved.hash) {
-                const anchor = document.querySelector(resolved.hash);
+                const anchor = document.getElementById(resolved.hash.slice(1));
                 if (anchor) {
                     anchor.scrollIntoView({ behavior: "smooth" });
                 } else {
@@ -640,15 +642,16 @@
     // ======================================================================
     // PAGE-SCOPED INITIALIZER (RUNS ON LOAD & AFTER EVERY SOFT NAVIGATION)
     // ======================================================================
-    function initPage() {
+    function initPage(articleId) {
         initRevealAnimations();
         initGalaxyCanvas();
         initAffirmationCarousel();
         initBreathingGuide();
         initExpressForm();
-        initReadPage();
+        initReadPage(articleId);
         initFaqAccordion();
         initConfirmationPage();
+        shareSky.initPage(registerCleanup, showToast, navigateTo);
     }
 
     // ---- Scroll Reveal ----
@@ -855,6 +858,7 @@
         let activeIndex = 0;
 
         function getSavedAffirmations() {
+            if (shareSky.isPrivate()) return [];
             try {
                 const parsed = JSON.parse(localStorage.getItem(SAVED_AFF_KEY) || "[]");
                 return Array.isArray(parsed) ? parsed : [];
@@ -892,6 +896,7 @@
         }
 
         syncSaveAffirmationBtn();
+        shareSky.onPrivacyChange(syncSaveAffirmationBtn, registerCleanup);
 
         function goToCard(index) {
             const bounded = (index + cards.length) % cards.length;
@@ -931,6 +936,7 @@
 
         if (saveBtn) {
             saveBtn.addEventListener("click", () => {
+                if (shareSky.isPrivate()) return showToast("Saving is paused in Privacy Mode.");
                 const quote = cards[activeIndex]?.querySelector("p")?.textContent?.trim();
                 if (!quote) return;
                 const list = getSavedAffirmations();
@@ -1059,7 +1065,6 @@
 
         const fields = {
             name: document.getElementById("name"),
-            email: document.getElementById("email"),
             feeling: document.getElementById("feeling"),
             story: document.getElementById("story")
         };
@@ -1079,11 +1084,12 @@
         const MIN_FILL_MS = 2500;
         const COOLDOWN_MS = 60000;
         const COOLDOWN_KEY = "sharespace_last_submit_at";
-        const STRICT_EMAIL_RE = /^[a-zA-Z0-9][a-zA-Z0-9._%+-]*@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
         let isSubmitting = false;
         let draftSaveTimer = null;
 
         function clearDraftStorage() {
+            clearTimeout(draftSaveTimer);
+            if (shareSky.isPrivate()) return;
             try {
                 localStorage.removeItem(DRAFT_KEY);
             } catch {
@@ -1093,6 +1099,7 @@
         }
 
         function saveDraftLocal() {
+            if (shareSky.isPrivate()) return;
             const payload = {
                 name: fields.name?.value || "",
                 feeling: fields.feeling?.value || "",
@@ -1114,6 +1121,7 @@
 
         function scheduleDraftSave() {
             clearTimeout(draftSaveTimer);
+            if (shareSky.isPrivate()) return;
             draftSaveTimer = setTimeout(saveDraftLocal, 350);
         }
 
@@ -1179,21 +1187,36 @@
             formAlert.classList.toggle("is-visible", Boolean(message));
         }
 
-        // Restore any locally saved draft before syncing counters/mood chips
-        try {
-            const savedDraft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
-            if (savedDraft && typeof savedDraft === "object") {
-                if (fields.name && savedDraft.name) fields.name.value = String(savedDraft.name).slice(0, LIMITS.name);
-                if (fields.feeling && savedDraft.feeling) fields.feeling.value = String(savedDraft.feeling).slice(0, LIMITS.feeling);
-                if (fields.story && savedDraft.story) fields.story.value = String(savedDraft.story).slice(0, LIMITS.story);
-                if (savedDraft.name || savedDraft.feeling || savedDraft.story) {
-                    if (draftBar) draftBar.classList.add("is-visible");
-                    if (draftStatus) draftStatus.textContent = "Restored your unsent local draft.";
+        function restoreDraft() {
+            if (shareSky.isPrivate()) return;
+            try {
+                const savedDraft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+                if (savedDraft && typeof savedDraft === "object") {
+                    if (fields.name && savedDraft.name) fields.name.value = String(savedDraft.name).slice(0, LIMITS.name);
+                    if (fields.feeling && savedDraft.feeling) fields.feeling.value = String(savedDraft.feeling).slice(0, LIMITS.feeling);
+                    if (fields.story && savedDraft.story) fields.story.value = String(savedDraft.story).slice(0, LIMITS.story);
+                    if (savedDraft.name || savedDraft.feeling || savedDraft.story) {
+                        if (draftBar) draftBar.classList.add("is-visible");
+                        if (draftStatus) draftStatus.textContent = "Restored your unsent local draft.";
+                    }
                 }
+            } catch {
+                // Ignore malformed draft
             }
-        } catch {
-            // Ignore malformed draft
         }
+        restoreDraft();
+        shareSky.onPrivacyChange(() => {
+            clearTimeout(draftSaveTimer);
+            draftBar.classList.remove("is-visible");
+            expressForm.reset();
+            restoreDraft();
+            Object.keys(fields).forEach(key => {
+                updateCounter(key);
+                setFieldError(key, "");
+            });
+            syncMoodChips();
+            showFormAlert("");
+        }, registerCleanup);
 
         Object.keys(fields).forEach((key) => {
             const input = fields[key];
@@ -1204,7 +1227,7 @@
                 setFieldError(key, "");
                 showFormAlert("");
                 if (key === "feeling") syncMoodChips();
-                if (key !== "email") scheduleDraftSave();
+                scheduleDraftSave();
             });
         });
 
@@ -1318,14 +1341,12 @@
 
             const raw = {
                 name: fields.name.value,
-                email: fields.email.value,
                 feeling: fields.feeling.value,
                 story: fields.story.value
             };
 
             const clean = {
                 name: sanitizePlainText(raw.name, { maxLength: LIMITS.name, multiline: false }),
-                email: sanitizePlainText(raw.email, { maxLength: LIMITS.email, multiline: false }),
                 feeling: sanitizePlainText(raw.feeling, { maxLength: LIMITS.feeling, multiline: false }),
                 story: sanitizePlainText(raw.story, { maxLength: LIMITS.story, multiline: true })
             };
@@ -1340,14 +1361,6 @@
             } else if (raw.name.trim().length > LIMITS.name) {
                 setFieldError("name", `Keep your alias under ${LIMITS.name} characters.`);
                 firstInvalid = firstInvalid || fields.name;
-            }
-
-            if (clean.email && !STRICT_EMAIL_RE.test(clean.email)) {
-                setFieldError("email", "Enter a valid email address, or leave this blank.");
-                firstInvalid = firstInvalid || fields.email;
-            } else if (raw.email.trim().length > LIMITS.email) {
-                setFieldError("email", `Keep your email under ${LIMITS.email} characters.`);
-                firstInvalid = firstInvalid || fields.email;
             }
 
             if (!clean.feeling) {
@@ -1372,6 +1385,11 @@
                 return;
             }
 
+            const letter = document.getElementById("letterText");
+            if (letter?.value.trim() && !confirm("Sending your message will leave this page and discard your unsealed letter. Send the message anyway?")) {
+                letter.focus();
+                return;
+            }
             isSubmitting = true;
             if (submitBtn) {
                 submitBtn.disabled = true;
@@ -1380,7 +1398,7 @@
             if (btnLabel) btnLabel.textContent = "Sending your thoughts...";
 
             try {
-                sessionStorage.setItem("sharespace_last_alias", clean.name);
+                if (!shareSky.isPrivate()) sessionStorage.setItem("sharespace_last_alias", clean.name);
                 localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
             } catch {
                 // Ignore storage errors
@@ -1388,7 +1406,6 @@
 
             const safePayload = {
                 [ENTRY.name]: neutralizeSheetFormula(clean.name, LIMITS.name),
-                [ENTRY.email]: neutralizeSheetFormula(clean.email, LIMITS.email),
                 [ENTRY.feeling]: neutralizeSheetFormula(clean.feeling, LIMITS.feeling),
                 [ENTRY.story]: neutralizeSheetFormula(clean.story, LIMITS.story)
             };
@@ -1401,7 +1418,6 @@
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({
                             name: clean.name,
-                            email: clean.email,
                             feeling: clean.feeling,
                             story: clean.story,
                             website: ""
@@ -1463,7 +1479,7 @@
     }
 
     // ---- Read Page: Filter, Search & Article Reader Modal ----
-    function initReadPage() {
+    function initReadPage(articleId) {
         const articleGrid = document.getElementById("articleGrid");
         if (!articleGrid) return;
 
@@ -1477,6 +1493,7 @@
         let currentModalArticleId = null;
 
         function getSavedArticles() {
+            if (shareSky.isPrivate()) return [];
             try {
                 const parsed = JSON.parse(localStorage.getItem(SAVED_ARTICLES_KEY) || "[]");
                 return Array.isArray(parsed) ? parsed : [];
@@ -1516,6 +1533,7 @@
         }
 
         function toggleBookmark(articleId) {
+            if (shareSky.isPrivate()) return showToast("Saving is paused in Privacy Mode.");
             if (!articleId) return;
             const saved = getSavedArticles();
             const exists = saved.includes(articleId);
@@ -1630,6 +1648,13 @@
             modalBookmarkBtn.addEventListener("click", () => toggleBookmark(currentModalArticleId));
         }
 
+        if (articleId && Object.hasOwn(ARTICLES, articleId)) {
+            openArticle(articleId, articleGrid.querySelector(`[data-open-article="${articleId}"]`));
+        }
+        shareSky.onPrivacyChange(() => {
+            syncBookmarkUI();
+            applyArticleFilters();
+        }, registerCleanup);
         if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeArticle);
         if (backdrop) {
             backdrop.addEventListener("click", (event) => {
@@ -1707,8 +1732,11 @@
         const postShareQuote = document.getElementById("postShareQuote");
         if (!confirmationHeading) return;
 
+        shareSky.onPrivacyChange(() => {
+            confirmationHeading.textContent = "Thank You for Sharing";
+        }, registerCleanup);
         try {
-            const alias = sessionStorage.getItem("sharespace_last_alias");
+            const alias = !shareSky.isPrivate() && sessionStorage.getItem("sharespace_last_alias");
             if (alias) {
                 confirmationHeading.textContent = `Thank You for Sharing, ${alias}`;
                 sessionStorage.removeItem("sharespace_last_alias");

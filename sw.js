@@ -3,10 +3,15 @@
    Caches core pages & assets so Read, Breathing Guide, and Web Audio work offline.
    ========================================================================== */
 
-const CACHE_NAME = "sharespace-v1";
+const CACHE_NAME = "sharespace-v6";
 const CORE_ASSETS = [
     "./",
     "./index.html",
+    "./sky.html",
+    "./js/sky.js",
+    "./js/letter-mail.js",
+    "./css/sky.css",
+    "./css/letter-mail.css",
     "./express.html",
     "./read.html",
     "./about.html",
@@ -31,7 +36,7 @@ self.addEventListener("activate", (event) => {
     event.waitUntil(
         caches.keys()
             .then((keys) => Promise.all(
-                keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+                keys.filter((key) => key.startsWith("sharespace-") && key !== CACHE_NAME).map((key) => caches.delete(key))
             ))
             .then(() => self.clients.claim())
     );
@@ -42,7 +47,7 @@ self.addEventListener("fetch", (event) => {
     if (req.method !== "GET") return;
 
     const url = new URL(req.url);
-    if (url.origin !== self.location.origin) return;
+    if (url.origin !== self.location.origin || url.pathname.includes("/api/letters/")) return;
 
     // Network-first for HTML/CSS/JS so live updates appear immediately,
     // falling back to cache cleanly when offline.

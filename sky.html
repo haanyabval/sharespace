@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Sky | Share Space</title>
+    <meta name="description" content="Build a constellation of feelings or light a candle for a quiet moment.">
+    <script>if (location.hash === "#letters") location.replace("express.html#letters");</script>
+    <meta name="theme-color" content="#3b2920">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="My Sky | Share Space">
+    <meta property="og:description" content="Write freely, read calming reflections, breathe, and take a quiet minute for yourself.">
+    <meta property="og:image" content="assets/background.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="assets/sharespace-logo.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/sky.css">
+    <script>(function(){try{var t=localStorage.getItem("sharespace_theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+</head>
+
+<body class="sky-page">
+    <a class="skip-link" href="#mainContent">Skip to content</a>
+
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html" class="logo">
+                <img src="assets/sharespace-logo.svg" alt="Share Space logo">
+                <span class="logo-text">SHARE SPACE</span>
+            </a>
+
+            <div class="nav-links" id="primaryNav">
+                <a href="index.html">Home</a>
+                <a href="express.html">Express</a>
+                <a href="read.html">Read</a>
+                <a href="about.html">About</a>
+                <a href="sky.html" aria-current="page">My Sky</a>
+            </div>
+
+            <div class="nav-controls">
+                <button class="icon-control-btn" id="privacyToggle" type="button" aria-label="Privacy settings" aria-haspopup="dialog" title="Privacy settings">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+                </button>
+                <button class="icon-control-btn" id="audioToggle" type="button" aria-label="Ambient soundscape controls" aria-pressed="false" title="Ambient Sound">
+                    <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                </button>
+                <button class="icon-control-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle Dark / Light Mode">
+                    <svg class="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="mainContent" tabindex="-1">
+        <section class="page-banner">
+            <div class="page-banner-inner">
+                <p class="eyebrow">A little space of your own</p>
+                <h1>My Sky</h1>
+                <p>Keep a moment in the stars or sit quietly by candlelight.</p>
+            </div>
+        </section>
+
+        <div class="page-section page-section-wide sky-stack">
+            <nav class="sky-row sky-jumps" aria-label="My Sky sections">
+                <a href="#constellation">Constellation</a>
+                <a href="#candle">Light a candle</a>
+            </nav>
+            <p class="sky-note" data-private-only hidden>Privacy Mode is on. Stars are hidden and saving is paused. <button class="sky-link" data-privacy>Privacy settings</button></p>
+
+            <section class="sky-panel" id="constellation" aria-labelledby="starsTitle">
+                <p class="eyebrow">Emotional constellation</p>
+                <h2 id="starsTitle">A star for each feeling</h2>
+                <p>Choose a feeling below the sky. Select a star to revisit that moment.</p>
+                <div data-history>
+                    <div class="sky-row sky-between">
+                        <label>Month <select id="skyMonth"></select></label>
+                        <div class="sky-row">
+                            <button class="sky-link" id="downloadSky">Download sky</button>
+                            <button class="sky-link" id="resetSky">Reset sky</button>
+                        </div>
+                    </div>
+                    <div class="sky-map" id="starMap">
+                        <canvas aria-hidden="true"></canvas>
+                        <div id="starPoints"></div>
+                        <p id="emptySky">Your first star starts here.</p>
+                    </div>
+                    <div class="sky-row sky-between" id="starDetails" hidden>
+                        <label>Star <select id="chosenStar"></select></label>
+                        <button class="sky-link" id="deleteStar">Remove star</button>
+                    </div>
+                </div>
+                <div data-checkin></div>
+            </section>
+
+            <section class="sky-panel candle-panel" id="candle" aria-labelledby="candleTitle">
+                <div>
+                    <p class="eyebrow">A quiet moment</p>
+                    <h2 id="candleTitle">Light a candle</h2>
+                    <p>Let this small light stand for something that matters to you.</p>
+                    <label>A candle for
+                        <select id="intention">
+                            <option>Someone I miss</option>
+                            <option>Something I’m letting go of</option>
+                            <option>A wish</option>
+                            <option>A difficult day</option>
+                            <option>Myself</option>
+                            <option>A new beginning</option>
+                        </select>
+                    </label>
+                    <button class="btn btn-cream" id="lightCandle">Light my candle</button>
+                </div>
+                <div class="wax" aria-hidden="true"></div>
+                <dialog id="candleRoom" aria-labelledby="candleFor">
+                    <div class="wax" aria-hidden="true"><i></i></div>
+                    <h2 id="candleFor"></h2>
+                    <p>Stay for as long as you like.</p>
+                    <div class="sky-row">
+                        <button class="btn btn-cream" id="extinguish">Extinguish candle</button>
+                        <button class="btn btn-outline" id="candleAudio">Play ambient sound</button>
+                    </div>
+                </dialog>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="footer-brand-name">SHARE SPACE</div>
+                <p>A quiet corner on the web to write, reflect, and breathe.</p>
+            </div>
+
+            <div class="footer-credit">
+                <span>Designed &amp; Developed by</span>
+                <strong>Henry Jr. Bue</strong>
+                <span>2nd Year BSIT Student</span>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 Share Space. All rights reserved.</span>
+            <span>Not a replacement for professional care or emergency help.</span>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/letter-mail.js"></script>
+    <script src="js/sky.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

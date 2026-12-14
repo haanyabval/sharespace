@@ -8,7 +8,6 @@
  * Required Worker Environment Secrets:
  *   GOOGLE_FORM_ID  - Your Google Form ID
  *   ENTRY_NAME      - e.g. entry.1447296113
- *   ENTRY_EMAIL     - e.g. entry.2606285
  *   ENTRY_FEELING   - e.g. entry.1169652296
  *   ENTRY_STORY     - e.g. entry.751107227
  *   ALLOWED_ORIGIN  - e.g. https://yourusername.github.io (or * for testing)
@@ -16,8 +15,7 @@
  * Once deployed, paste the Worker URL into PROXY_URL in js/main.js.
  */
 
-const LIMITS = { name: 50, email: 100, feeling: 100, story: 2000 };
-const STRICT_EMAIL_RE = /^[a-zA-Z0-9][a-zA-Z0-9._%+-]*@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
+const LIMITS = { name: 50, feeling: 100, story: 2000 };
 const ipBuckets = new Map();
 const WINDOW_MS = 60 * 1000;
 const MAX_PER_WINDOW = 3;
@@ -88,7 +86,6 @@ export default {
         }
 
         const name = cleanText(body.name, LIMITS.name, false);
-        const email = cleanText(body.email, LIMITS.email, false);
         const feeling = cleanText(body.feeling, LIMITS.feeling, false);
         const story = cleanText(body.story, LIMITS.story, true);
 
@@ -96,14 +93,10 @@ export default {
             return Response.json({ ok: false, error: "Please complete all required fields." }, { status: 400, headers: corsHeaders });
         }
 
-        if (email && !STRICT_EMAIL_RE.test(email)) {
-            return Response.json({ ok: false, error: "Invalid email format." }, { status: 400, headers: corsHeaders });
-        }
 
         const formUrl = `https://docs.google.com/forms/d/e/${env.GOOGLE_FORM_ID}/formResponse`;
         const params = new URLSearchParams();
         params.append(env.ENTRY_NAME, name);
-        params.append(env.ENTRY_EMAIL, email);
         params.append(env.ENTRY_FEELING, feeling);
         params.append(env.ENTRY_STORY, story);
 

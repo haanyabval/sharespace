@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Express | Share Space</title>
-    <meta name="description" content="Let your thoughts out privately on Share Space — send a message or release heavy feelings into starlight without saving.">
+    <meta name="description" content="Share your feelings, release a thought without sending it, or write a letter to your future self.">
     <meta name="theme-color" content="#3b2920">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Express Yourself | Share Space">
@@ -18,6 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/sky.css">
     <script>(function(){try{var t=localStorage.getItem("sharespace_theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 </head>
 
@@ -36,9 +37,13 @@
                 <a href="express.html" aria-current="page">Express</a>
                 <a href="read.html">Read</a>
                 <a href="about.html">About</a>
+                <a href="sky.html">My Sky</a>
             </div>
 
             <div class="nav-controls">
+                <button class="icon-control-btn" id="privacyToggle" type="button" aria-label="Privacy settings" aria-haspopup="dialog" title="Privacy settings">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+                </button>
                 <button class="icon-control-btn" id="audioToggle" type="button" aria-label="Ambient soundscape controls" aria-pressed="false" title="Ambient Sound">
                     <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
                 </button>
@@ -64,34 +69,32 @@
             </div>
         </section>
 
-        <section class="page-section">
-            <div class="express-card reveal">
+        <div class="page-section sky-stack">
+            <nav class="sky-row sky-jumps" aria-label="Ways to write">
+                <a href="#feelings">Share your feelings</a>
+                <a href="#letters">Letters to your future self</a>
+            </nav>
+            <div class="express-card reveal" id="feelings" tabindex="-1">
+                <p class="sky-note express-privacy">
+                    <span data-history>Drafts save in this browser as you type. On a shared device?</span>
+                    <span data-private-only hidden>Privacy Mode is on. Drafts stay off. Send Message still sends to Google Forms.</span>
+                    <button type="button" class="sky-link" data-privacy>Privacy settings</button>
+                </p>
                 <div class="draft-bar" id="draftBar" role="status" aria-live="polite">
                     <span id="draftStatus">Draft auto-saved locally on this device.</span>
                     <button type="button" class="draft-clear-btn" id="clearDraftBtn">Clear draft</button>
                 </div>
 
-                <form id="expressForm" class="express-form" novalidate>
+                <form id="expressForm" class="express-form" autocomplete="off" novalidate>
                     <div class="form-alert" id="formAlert" role="alert" aria-live="polite"></div>
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <div class="label-row">
-                                <label for="name">Name / Alias *</label>
-                                <span class="char-count" data-count-for="name">0 / 50</span>
-                            </div>
-                            <input type="text" id="name" name="name" maxlength="50" placeholder="e.g. MidnightReader" required>
-                            <span class="field-error" id="error-name"></span>
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="name">Name / Alias *</label>
+                            <span class="char-count" data-count-for="name">0 / 50</span>
                         </div>
-
-                        <div class="form-group">
-                            <div class="label-row">
-                                <label for="email">Email <span>(Optional)</span></label>
-                                <span class="char-count" data-count-for="email">0 / 100</span>
-                            </div>
-                            <input type="email" id="email" name="email" maxlength="100" placeholder="Only if you want a reply">
-                            <span class="field-error" id="error-email"></span>
-                        </div>
+                        <input type="text" id="name" name="name" maxlength="50" placeholder="e.g. MidnightReader" required>
+                        <span class="field-error" id="error-name"></span>
                     </div>
 
                     <div class="form-group">
@@ -145,7 +148,7 @@
                     <div class="release-content">
                         <h2>Released Into the Quiet</h2>
                         <p>
-                            Your words have dissolved safely on this device — nothing was sent or stored anywhere.
+                            Your words were cleared from this form without being sent.
                             Take a slow breath whenever you are ready.
                         </p>
                         <button type="button" class="btn btn-cream" id="releaseResetBtn">Write Again</button>
@@ -154,15 +157,73 @@
 
                 <div class="privacy-note">
                     <p>
-                        <strong>Privacy Note:</strong> Your entry is not posted publicly on this website.
-                        It is recorded privately through our Google Forms submission channel for review by the site creator.
+                        <strong>Privacy Note:</strong> Send Message submits your entry to Google Forms for the site creator to review.
+                        Release Without Saving clears this entry on your device without sending it.
                     </p>
                     <p>
                         Please avoid sharing passwords, sensitive IDs, or private details of other people.
                     </p>
                 </div>
             </div>
-        </section>
+
+            <section class="sky-panel" id="letters" tabindex="-1" aria-labelledby="lettersTitle">
+                <p class="eyebrow">Letters to your future self</p>
+                <h2 id="lettersTitle">Dear future me,</h2>
+                <p>What do you hope you’ll remember about today?</p>
+                <form id="letterForm" autocomplete="off">
+                    <label for="letterText" class="sr-only">Your letter</label>
+                    <textarea id="letterText" required maxlength="5000" rows="6" placeholder="Something I want you to know…"></textarea>
+                    <div class="letter-method sky-row" data-history>
+                        <label><input type="radio" name="delivery" value="local" checked> Keep on this device</label>
+                        <label><input type="radio" name="delivery" value="email"> Email my future self</label>
+                    </div>
+                    <div data-history>
+                    <fieldset id="localLetter" class="sky-row">
+                        <label>Open on
+                            <select id="letterDelay">
+                                <option value="1">Tomorrow</option>
+                                <option value="7" selected>In one week</option>
+                                <option value="month">In one month</option>
+                                <option value="quarter">In three months</option>
+                                <option value="custom">Choose date</option>
+                            </select>
+                        </label>
+                        <input id="letterDate" type="date" aria-label="Custom opening date" hidden>
+                        <p class="sky-note">Sealed letters stay in this browser, unencrypted. Return here on the opening date to read them. Clearing site data erases them.</p>
+                    </fieldset>
+                    <fieldset id="mailPanel" hidden disabled>
+                        <legend class="sr-only">Email delivery</legend>
+                        <p id="mailMode" class="sky-note" role="status"></p>
+                        <label>Your email address
+                            <input type="email" id="letterEmail" placeholder="you@example.com" maxlength="254" autocomplete="email" required>
+                        </label>
+                        <div class="mail-when">
+                            <label>Delivery date<input type="date" id="mailDate" required></label>
+                            <label>Local time<input type="time" id="mailTime" step="60" value="09:00" required></label>
+                        </div>
+                        <label>Time zone<select id="mailZone" required></select></label>
+                        <label id="repeatTime" hidden>That time occurs twice. Choose one<select id="mailOffset"></select></label>
+                        <p id="mailSummary" aria-live="polite"></p>
+                        <button type="button" class="btn btn-outline" id="requestCode" disabled>Send verification code</button>
+                        <div id="verifyLetter" hidden>
+                            <p class="sky-note" id="codeHint"></p>
+                            <label>Verification code<input id="letterCode" type="text" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6 digits" disabled></label>
+                        </div>
+                        <p class="sky-note">The server encrypts your letter and address while they wait to be sent. Keep this browser’s receipt to check or cancel delivery. Clearing site data won’t cancel an email.</p>
+                    </fieldset>
+                    </div>
+                    <p class="sky-note" data-private-only hidden>You can write here without saving. Leaving this page discards your words.</p>
+                    <div class="sky-row">
+                        <button class="btn" id="sealLetter" data-history>Seal letter</button>
+                        <button type="button" class="btn btn-outline" id="downloadDraft">Download text</button>
+                        <button type="reset" class="sky-link">Clear text</button>
+                    </div>
+                </form>
+                <p role="status" class="sky-note" id="letterStatus"></p>
+                <div id="mailReceipts" data-history></div>
+                <div id="letterList" data-history></div>
+            </section>
+        </div>
     </main>
 
     <footer class="site-footer">
@@ -186,6 +247,8 @@
     </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/letter-mail.js"></script>
+    <script src="js/sky.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
