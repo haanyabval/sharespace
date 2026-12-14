@@ -102,7 +102,9 @@ const shareSky = (() => {
         }
     };
     byId("clearLocal").onclick = () => {
-        if (!confirm("Clear personal data and open forms? Scheduled emails will still be sent. You’ll lose the controls to cancel them. This cannot be undone.")) return;
+        const warning = typeof initLetterMail === "function"
+            ? " Scheduled emails will still be sent. You’ll lose the controls to cancel them." : "";
+        if (!confirm("Clear personal data and open forms?" + warning + " This cannot be undone.")) return;
         try {
             personalKeys.forEach(key => localStorage.removeItem(key));
             sessionStorage.removeItem("sharespace_last_alias");
@@ -368,7 +370,9 @@ const shareSky = (() => {
         const custom = byId("letterDate");
         const status = byId("letterStatus");
         const list = byId("letterList");
-        const mail = initLetterMail({ form, body, status, cleanup, readItems, storeItems, isPrivate: () => privateMode });
+        const mail = byId("mailPanel")
+            ? initLetterMail({ form, body, status, cleanup, readItems, storeItems, isPrivate: () => privateMode })
+            : null;
         const saveText = text => download(new Blob([text], { type: "text/plain;charset=utf-8" }), "future-me.txt");
         function getLetters() {
             return readItems(LETTERS).filter(l => typeof l.text === "string" && /^\d{4}-\d\d-\d\d$/.test(l.open));
@@ -413,7 +417,7 @@ const shareSky = (() => {
         delay.onchange = syncDate;
         form.onreset = () => {
             status.textContent = "";
-            mail.reset();
+            mail?.reset();
             requestAnimationFrame(syncDate);
         };
         byId("downloadDraft").onclick = () => {
@@ -424,7 +428,7 @@ const shareSky = (() => {
         form.onsubmit = event => {
             event.preventDefault();
             if (privateMode) return;
-            if (mail.active()) return mail.submit();
+            if (mail?.active()) return mail.submit();
             const open = openingDate(delay.value);
             if (!body.value.trim() || !open || open <= dateKey()) {
                 status.textContent = "Write a letter and choose a future date.";

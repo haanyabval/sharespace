@@ -65,6 +65,12 @@ sharespace/
 
 ---
 
+## Free static preview
+
+Run `node server/build-preview.mjs` to create a fresh directory in the system temporary folder. Publish only the contents of the printed directory. The preview includes device-only letters, My Sky and the existing Google Forms submission. It omits the email form, mail client, server, test data and credentials. Letters remain in the same browser and are lost if its site data is cleared. Use sample text for testing.
+
+The `codex/pages-preview` branch contains the static files for GitHub Pages. Keep the full application on the source branch. Publishing a new preview requires rebuilding the static files. Scheduled delivery requires separate hosting as described below.
+
 ## Running Locally
 
 Use Node.js 24 with its built-in SQLite support. No packages or API keys are needed for a preview.
