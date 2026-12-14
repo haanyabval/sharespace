@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share Space | A Safe Place for Your Thoughts</title>
+    <meta name="description" content="Share Space is a quiet, warm place to express your feelings, read reflections, practice guided breathing, and reset.">
+    <meta name="theme-color" content="#3b2920">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Share Space | A Safe Place for Your Thoughts">
+    <meta property="og:description" content="Write freely, read calming reflections, breathe, and take a quiet minute for yourself.">
+    <meta property="og:image" content="assets/background.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="assets/sharespace-logo.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/sky.css">
+    <script>(function(){try{var t=localStorage.getItem("sharespace_theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+</head>
+
+<body class="home-page">
+    <a class="skip-link" href="#mainContent">Skip to content</a>
+
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html" class="logo">
+                <img src="assets/sharespace-logo.svg" alt="Share Space logo">
+                <span class="logo-text">SHARE SPACE</span>
+            </a>
+
+            <div class="nav-links" id="primaryNav">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="express.html">Express</a>
+                <a href="read.html">Read</a>
+                <a href="about.html">About</a>
+                <a href="sky.html">My Sky</a>
+            </div>
+
+            <div class="nav-controls">
+                <button class="icon-control-btn" id="privacyToggle" type="button" aria-label="Privacy settings" aria-haspopup="dialog" title="Privacy settings">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+                </button>
+                <button class="icon-control-btn" id="audioToggle" type="button" aria-label="Ambient soundscape controls" aria-pressed="false" title="Ambient Sound">
+                    <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                </button>
+                <button class="icon-control-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle Dark / Light Mode">
+                    <svg class="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="mainContent" tabindex="-1">
+        <section class="hero">
+            <div class="hero-inner">
+                <p class="eyebrow">A Safe Place for Your Thoughts</p>
+                <h1 class="share-space-title">SHARE SPACE</h1>
+                <p class="hero-text">
+                    Whether you're struggling, overwhelmed, grateful, or just need to vent,
+                    this space is here for you.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="express.html" class="btn btn-cream">Share Your Feelings</a>
+                    <a href="read.html" class="btn secondary-btn">Read Inspiring Messages</a>
+                </div>
+            </div>
+
+            <a href="#checkin" class="scroll-cue" aria-label="Scroll to the optional check-in">
+                <span>Explore</span>
+                <span class="scroll-cue-arrow" aria-hidden="true">&#8595;</span>
+            </a>
+        </section>
+
+        <section class="container home-checkin" id="checkin" aria-labelledby="checkinTitle">
+            <p class="eyebrow">A moment for you</p>
+            <h2 id="checkinTitle">How are you feeling today?</h2>
+            <p>Pick a feeling for a suggestion, or <a class="sky-link" href="sky.html#candle">light a candle</a> and sit quietly.</p>
+            <div data-checkin></div>
+        </section>
+
+        <section class="pillars-section">
+            <div class="container">
+                <div class="pillars-grid">
+                    <article class="pillar-card reveal">
+                        <div class="pillar-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                        </div>
+                        <h3>Express Privately</h3>
+                        <p>Put heavy thoughts or small wins into words using any alias you prefer.</p>
+                        <a href="express.html" class="pillar-link">Open Express &#8594;</a>
+                    </article>
+
+                    <article class="pillar-card reveal">
+                        <div class="pillar-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        </div>
+                        <h3>Read &amp; Reflect</h3>
+                        <p>Browse calm reflections on overthinking, gratitude, and finding your balance.</p>
+                        <a href="read.html" class="pillar-link">Browse Articles &#8594;</a>
+                    </article>
+
+                    <article class="pillar-card reveal">
+                        <div class="pillar-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>
+                        </div>
+                        <h3>Pause &amp; Reset</h3>
+                        <p>Slow down for a minute with simple affirmations and guided pacing below.</p>
+                        <a href="#breathe" class="pillar-link">Take a Breath &#8594;</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="affirmations" id="affirmations">
+            <div class="container">
+                <div class="section-header reveal">
+                    <p class="eyebrow">Gentle Reminders</p>
+                    <h2>Positive Affirmations</h2>
+                    <p>A little reminder whenever you need one.</p>
+                </div>
+
+                <div class="carousel-shell reveal">
+                    <div class="affirmation-carousel" id="affirmationCarousel" tabindex="0" aria-label="Positive affirmations carousel">
+                        <article class="affirmation-card">
+                            <span class="affirmation-tag">Pacing</span>
+                            <p>You are allowed to take things one step at a time.</p>
+                        </article>
+
+                        <article class="affirmation-card">
+                            <span class="affirmation-tag">Validation</span>
+                            <p>Your feelings are valid, and they deserve to be heard.</p>
+                        </article>
+
+                        <article class="affirmation-card">
+                            <span class="affirmation-tag">Clarity</span>
+                            <p>You do not have to have everything figured out today.</p>
+                        </article>
+
+                        <article class="affirmation-card">
+                            <span class="affirmation-tag">Growth</span>
+                            <p>Small progress is still progress.</p>
+                        </article>
+
+                        <article class="affirmation-card">
+                            <span class="affirmation-tag">Kindness</span>
+                            <p>Be patient with yourself.</p>
+                        </article>
+                    </div>
+
+                    <div class="carousel-controls">
+                        <button class="carousel-btn" id="prevAffirmation" type="button" aria-label="Previous affirmation">&#8592;</button>
+                        <div class="carousel-dots" id="affirmationDots" role="tablist" aria-label="Choose an affirmation"></div>
+                        <button class="carousel-btn" id="nextAffirmation" type="button" aria-label="Next affirmation">&#8594;</button>
+                    </div>
+
+                    <div class="carousel-actions">
+                        <button class="btn btn-ghost" id="shuffleAffirmation" type="button">Random Reminder</button>
+                        <button class="btn btn-ghost" id="copyAffirmation" type="button">Copy Current</button>
+                        <button class="btn btn-ghost" id="saveAffirmation" type="button" aria-pressed="false">Save Favorite</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="breathe-section" id="breathe">
+            <div class="container">
+                <div class="breathe-card reveal">
+                    <div class="breathe-copy">
+                        <p class="eyebrow">Ground Yourself</p>
+                        <h2>Need a Quiet Minute?</h2>
+                        <p>
+                            Follow a gentle 4-second rhythm: inhale, hold, exhale, and rest.
+                            Start whenever your mind feels crowded.
+                        </p>
+                        <button class="btn btn-cream" id="breatheToggle" type="button">Start Breathing Guide</button>
+                    </div>
+
+                    <div class="breathe-visual">
+                        <div class="breathe-orb-wrap">
+                            <div class="breathe-ring" aria-hidden="true"></div>
+                            <div class="breathe-orb" id="breatheOrb">
+                                <span id="breatheLabel">Ready</span>
+                                <span class="breathe-count" id="breatheCount">4s rhythm</span>
+                            </div>
+                        </div>
+                        <p class="breathe-status" id="breatheStatus" aria-live="polite">Press start to begin a calm cycle.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="footer-brand-name">SHARE SPACE</div>
+                <p>A quiet corner on the web to write, reflect, and breathe.</p>
+            </div>
+
+            <div class="footer-credit">
+                <span>Designed &amp; Developed by</span>
+                <strong>Henry Jr. Bue</strong>
+                <span>2nd Year BSIT Student</span>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 Share Space. All rights reserved.</span>
+            <span>Not a replacement for professional care or emergency help.</span>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    
+    <script src="js/sky.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

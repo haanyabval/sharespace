@@ -1,0 +1,37 @@
+/* Letter delivery options share the existing warm controls. */
+#letterForm fieldset { min-width: 0; border: 0; }
+.letter-method { gap: 8px; }
+.letter-method label {
+    padding: 10px 15px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    flex-wrap: nowrap;
+}
+.letter-method label:has(:checked) {
+    background: var(--accent-soft);
+    border-color: var(--brand-accent);
+}
+.letter-method input { accent-color: var(--brand-accent); width: 16px; height: 16px; }
+#mailPanel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: clamp(12px, 3vw, 24px);
+    border-radius: var(--radius);
+    background: var(--bg);
+}
+#mailPanel label { display: grid; grid-template-columns: minmax(0, 1fr); }
+#mailPanel :is(input,select) { width: 100%; background: var(--surface); font-size: 16px; }
+.mail-when { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#mailSummary { color: var(--brand-accent); font-weight: 700; font-size: 14px; }
+#mailPanel #requestCode { justify-self: start; }
+#codeHint { margin-bottom: 10px; }
+#letterCode { letter-spacing: .2em; }
+#letterStatus, #mailPanel, #mailReceipts { overflow-wrap: anywhere; }
+#mailReceipts:empty, #letterList:empty { display: none; }
+#mailReceipts .sky-row { margin-top: 8px; }
+@media (max-width: 520px) {
+    .mail-when { grid-template-columns: minmax(0, 1fr); }
+    #mailPanel #requestCode { width: 100%; }
+}
