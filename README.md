@@ -65,6 +65,14 @@ sharespace/
 
 ---
 
+## Vercel deployment
+
+[Share Space on Vercel](https://sharespace-pi.vercel.app/) builds automatically from `main`. Push a feature branch for a preview, then merge it into `main` to publish. Check the deployment result in [Vercel](https://vercel.com/haanyabval/sharespace).
+
+Run `node server/build-preview.mjs --vercel` to check the same build locally. Vercel publishes only `dist/`. The build copies an explicit list of files, so add new public assets to `server/build-preview.mjs` and update the offline cache in `sw.js` when applicable. Keep the generated directory out of Git.
+
+Public letters are device-only. The build removes the email controls and client script and does not start a mail server. Keep Resend credentials and the letter database out of Vercel. The separate GitHub Pages site uses its own static branch and does not update on a push to `main`.
+
 ## Free static preview
 
 Run `node server/build-preview.mjs` to create a fresh directory in the system temporary folder. Publish only the contents of the printed directory. The preview includes device-only letters, My Sky and the existing Google Forms submission. It omits the email form, mail client, server, test data and credentials. Letters remain in the same browser and are lost if its site data is cleared. Use sample text for testing.
